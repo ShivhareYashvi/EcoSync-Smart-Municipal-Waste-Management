@@ -165,7 +165,7 @@ export const EcoFooter: React.FC = () => {
               className="inline-flex items-center gap-2 rounded-lg px-2.5 py-1 text-slate-400 hover:text-white hover:bg-slate-800/60 transition group font-medium"
               aria-label="Back to top of page"
             >
-              <span>Back to Top</span>
+              <span></span>
               <span className="flex h-5 w-5 items-center justify-center rounded-md bg-slate-800 text-slate-300 group-hover:bg-emerald-600 group-hover:text-white transition">
                 <ArrowUp className="h-3 w-3 transition-transform group-hover:-translate-y-0.5" aria-hidden="true" />
               </span>

@@ -44,10 +44,10 @@ export function LandingPage() {
           <div className="relative mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col items-center text-center space-y-7">
               {/* College Project Proposal Eyebrow Pill */}
-              <div className="inline-flex items-center gap-2.5 rounded-full border border-emerald-500/30 bg-[#EAFBF4] dark:bg-emerald-950/60 px-4 py-1.5 text-xs font-bold text-[#006B4F] dark:text-emerald-300 shadow-2xs backdrop-blur-xs transition hover:border-emerald-500/50">
+              {/* <div className="inline-flex items-center gap-2.5 rounded-full border border-emerald-500/30 bg-[#EAFBF4] dark:bg-emerald-950/60 px-4 py-1.5 text-xs font-bold text-[#006B4F] dark:text-emerald-300 shadow-2xs backdrop-blur-xs transition hover:border-emerald-500/50">
                 <GraduationCap className="h-4 w-4 text-[#009B70]" aria-hidden="true" />
                 <span className="tracking-wide">COLLEGE PROJECT PROPOSAL &middot; SMART WASTE MANAGEMENT CONCEPT FOR BHOPAL</span>
-              </div>
+              </div> */}
 
               {/* Main Heading with Primary Gradient Accent */}
               <h1
