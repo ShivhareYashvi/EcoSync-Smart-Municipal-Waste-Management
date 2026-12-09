@@ -5,12 +5,14 @@ from decimal import Decimal
 
 import pytest
 
-from app.models.enums import EPRCreditStatus, MaterialType, RecyclerVerificationStatus, RecyclingTransactionStatus
+from app.core.security import hash_password
+from app.models.enums import EPRCreditStatus, MaterialType, RecyclerVerificationStatus, RecyclingTransactionStatus, UserRole
 from app.models.epr_credit import EPRCredit
 from app.models.recycler import Recycler
 from app.models.recycler_rate_card import RecyclerRateCard
 from app.models.recycling_receipt import RecyclingReceipt
 from app.models.recycling_transaction import RecyclingTransaction
+from app.models.user import User
 from app.services.recycler_service import recycler_service
 from tests.conftest import TestingSessionLocal
 
@@ -41,8 +43,33 @@ class TestRateCardHistorySnapshotting:
         """Changing rates deactivates prior rate cards and preserves past transaction snapshots."""
         now = datetime.now(timezone.utc)
         with TestingSessionLocal() as session:
+            recycler_user = User(
+                name="Apex Scrap Owner",
+                phone="+919876500001",
+                email="apex.owner@recyclers.org",
+                password_hash=hash_password("secret123"),
+                role=UserRole.RECYCLER,
+                address="Industrial Hub",
+                verified=True,
+                created_at=now,
+                updated_at=now,
+            )
+            citizen_user = User(
+                name="Unit Test Citizen",
+                phone="+919876500002",
+                email="unit.citizen@example.com",
+                password_hash=hash_password("secret123"),
+                role=UserRole.CITIZEN,
+                address="10 Sector A",
+                verified=True,
+                created_at=now,
+                updated_at=now,
+            )
+            session.add_all([recycler_user, citizen_user])
+            session.flush()
+
             recycler = Recycler(
-                user_id=999,
+                user_id=recycler_user.id,
                 business_name="Apex Scrap Solutions",
                 materials_accepted=[MaterialType.METAL],
                 service_zone_ids=[1],
@@ -60,7 +87,7 @@ class TestRateCardHistorySnapshotting:
 
             # Transaction happens at 40.00/kg
             txn = RecyclingTransaction(
-                citizen_id=100,
+                citizen_id=citizen_user.id,
                 recycler_id=recycler.id,
                 material=MaterialType.METAL,
                 weight_kg=Decimal("10.00"),
@@ -96,8 +123,58 @@ class TestEPRCreditGeneration:
         """Assert receipt confirmation creates an available EPR credit with credit_amount matching weight."""
         now = datetime.now(timezone.utc)
         with TestingSessionLocal() as session:
+            recycler_user = User(
+                name="Plastic EPR Recycler",
+                phone="+919876500003",
+                email="epr.recycler@recyclers.org",
+                password_hash=hash_password("secret123"),
+                role=UserRole.RECYCLER,
+                address="MRF Zone 2",
+                verified=True,
+                created_at=now,
+                updated_at=now,
+            )
+            citizen_user = User(
+                name="EPR Citizen Seller",
+                phone="+919876500004",
+                email="epr.citizen@example.com",
+                password_hash=hash_password("secret123"),
+                role=UserRole.CITIZEN,
+                address="22 Lake View",
+                verified=True,
+                created_at=now,
+                updated_at=now,
+            )
+            session.add_all([recycler_user, citizen_user])
+            session.flush()
+
+            recycler = Recycler(
+                user_id=recycler_user.id,
+                business_name="Green Loop MRF",
+                materials_accepted=[MaterialType.PLASTIC],
+                service_zone_ids=[1],
+                verification_status=RecyclerVerificationStatus.VERIFIED,
+                created_at=now,
+                updated_at=now,
+            )
+            session.add(recycler)
+            session.flush()
+
+            txn = RecyclingTransaction(
+                citizen_id=citizen_user.id,
+                recycler_id=recycler.id,
+                material=MaterialType.PLASTIC,
+                weight_kg=Decimal("25.50"),
+                rate_applied=Decimal("15.00"),
+                amount_credited=Decimal("382.50"),
+                status=RecyclingTransactionStatus.CONFIRMED,
+                created_at=now,
+            )
+            session.add(txn)
+            session.flush()
+
             receipt = RecyclingReceipt(
-                transaction_id=1,
+                transaction_id=txn.id,
                 receipt_number="RCP-20260918-9999AAAA",
                 material=MaterialType.PLASTIC,
                 weight_kg=Decimal("25.50"),

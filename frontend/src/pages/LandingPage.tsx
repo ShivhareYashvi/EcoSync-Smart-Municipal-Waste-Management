@@ -6,7 +6,6 @@ import {
   Coins,
   Building2,
   BookOpen,
-  GraduationCap,
 } from 'lucide-react';
 import { EcoNav } from '../components/EcoNav';
 import { HowItWorksSection } from '../components/home/HowItWorksSection';

@@ -10,7 +10,7 @@
 [![React 19](https://img.shields.io/badge/Frontend-React%2019-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev)
 [![TypeScript](https://img.shields.io/badge/Language-TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 [![Accessibility](https://img.shields.io/badge/Accessibility-WCAG%202.2%20AA-009B70?style=for-the-badge)](https://www.w3.org/WAI/standards-guidelines/wcag/)
-[![Tests](https://img.shields.io/badge/Tests-108%20Passed-brightgreen?style=for-the-badge)](backend/tests/)
+[![Tests](https://img.shields.io/badge/Tests-110%20Passed-brightgreen?style=for-the-badge)](backend/tests/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
 
 <p align="center">
@@ -83,7 +83,7 @@ stateDiagram-v2
 
 * Citizens simulate waste streams, weights ($1 - 50\text{ kg}$), and segregation quality on the public portal.
 * Automatically computes:
-  * **Earned EcoPoints:** Base $50\text{ pts}$ + weight bonus $\times 1.25$ streak multiplier.
+  * **Earned EcoPoints:** Base $50\text{ pts}$ + weight bonus ($5\text{ pts/kg}$, capped at $50\text{ pts}$) $\times 1.2$ streak multiplier.
   * **Carbon Offset ($\text{kg CO}_2\text{e}$):** Evaluated via EPA WARM v15 landfill avoidance factors ($1.1\text{ to }5.2\text{ kg CO}_2\text{e/kg}$).
   * **Direct Cash Value:** Live Bhopal scrap benchmark payout estimates.
 
@@ -101,7 +101,7 @@ stateDiagram-v2
 ### 7. 🎁 Dual Closed-Loop Rewards (Citizen Perks & Swachhata Mitra Incentives)
 
 * **Login Rewards:**
-  * **4-Tier Progression:** Bronze ($0-499\text{ pts}$), Silver ($500-1,999\text{ pts}$), Gold ($2,000-4,999\text{ pts}$), and Platinum Swachhata Champion ($5,000+\text{ pts}$).
+  * **3-Tier Progression:** Bronze ($0-499\text{ pts}$), Silver ($500-1,999\text{ pts}$, zero dispute flags), and Gold ($2,000+\text{ pts}$).
   * **Municipal Public Rebates:** Verified redemption for **$5\% - 10\%$ BMC Annual Property Tax Rebates**, Bhopal Metro (Bhoj Metro) ₹250 travel passes, free $10\text{ kg}$ decentralized organic compost bags, and MPPKVVCL green electricity bill credits.
   * **Streak Protection:** $1.2\times$ clean segregation multiplier with automated 72-hour dispute appeal buffers.
 * **Driver Performance Pay & Welfare:**
@@ -297,12 +297,12 @@ Log in using any of the seeded credentials on the [Login Screen](http://localhos
 
 EcoSync includes automated verification across both backend and frontend environments:
 
-### Backend Test Suite (108 Tests)
+### Backend Test Suite (110 Tests)
 
 ```bash
 cd backend
 pytest tests/ -v
-# Result: 108 passed in 60s (100% pass rate)
+# Result: 110 passed (100% pass rate)
 ```
 
 ### Frontend Production Build & Typecheck
